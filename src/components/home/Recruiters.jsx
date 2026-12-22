@@ -264,12 +264,12 @@ export default function Recruiters() {
                   <article className="spotlight-profile-card">
                     <div className="spotlight-profile-media">
                       <img src={student.photo} alt={student.name} loading="lazy" />
-                      <div className="spotlight-package-badge">
+                    </div>
+                    <div className="spotlight-profile-body">
+                      <div className="spotlight-package-pill">
                         <small>{student.ctcLabel}</small>
                         <strong>{student.ctc}</strong>
                       </div>
-                    </div>
-                    <div className="spotlight-profile-body">
                       <h4>{student.name}</h4>
                       <span className="spotlight-dept">{student.department}</span>
                       <div className="spotlight-company-box">

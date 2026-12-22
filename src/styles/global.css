@@ -5311,3 +5311,151 @@ html {
     radial-gradient(ellipse at 50% 0%, var(--navy-100), transparent 50%),
     var(--surface-alt);
 }
+
+/* ==========================================================================
+   Mobile Stats 2x2 Grid, Vertical Steps Timeline & Full Student Photos
+   ========================================================================== */
+
+/* Full uncropped student photos (object-fit: contain) + badge below photo */
+.spotlight-profile-media {
+  height: 220px;
+  padding: 10px 10px 0;
+  background: var(--navy-50);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.spotlight-profile-media::after {
+  display: none;
+}
+
+.spotlight-profile-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.spotlight-package-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 11px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  background: var(--gold-100);
+  border: 1px solid var(--gold-400);
+}
+
+.spotlight-package-pill small {
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--navy-800);
+}
+
+.spotlight-package-pill strong {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--crimson-600);
+}
+
+@media (max-width: 680px) {
+  /* 2-in-a-row Stats card on mobile */
+  .stats-card {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stat-item {
+    padding: 16px 12px;
+    gap: 10px;
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .stat-item + .stat-item {
+    border-top: 0;
+  }
+
+  .stat-item:nth-child(3),
+  .stat-item:nth-child(4) {
+    border-top: 1px solid var(--border);
+  }
+
+  .stat-item:nth-child(2n) {
+    border-left: 1px solid var(--border);
+  }
+
+  .stat-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+  }
+
+  .stat-item strong {
+    font-size: 22px;
+  }
+
+  .stat-item > div > span {
+    font-size: 11.5px;
+    white-space: normal;
+    line-height: 1.25;
+  }
+
+  /* Clean vertical timeline flow for Steps on mobile */
+  .steps-flow-track {
+    position: relative;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 18px 18px;
+  }
+
+  .steps-flow-line {
+    display: block;
+    top: 36px;
+    bottom: 36px;
+    left: 36px;
+    right: auto;
+    width: 3px;
+    height: auto;
+  }
+
+  .steps-flow-line-fill {
+    width: 100%;
+    height: 0;
+    background: linear-gradient(180deg, var(--navy-900), var(--crimson-600), var(--gold-500));
+    transition: height 1.1s var(--ease) 0.15s;
+  }
+
+  .steps-flow-track.is-visible .steps-flow-line-fill {
+    width: 100%;
+    height: 100%;
+  }
+
+  .steps-flow-node {
+    flex-direction: row;
+    text-align: left;
+    gap: 14px;
+  }
+
+  .steps-flow-circle {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+
+  .steps-flow-label {
+    font-size: 13.5px;
+  }
+
+  /* Student photo container height on mobile */
+  .spotlight-profile-media {
+    height: 240px;
+  }
+}
