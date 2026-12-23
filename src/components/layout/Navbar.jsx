@@ -2,9 +2,9 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import {
   ArrowRight,
   ArrowUpRight,
-  BookOpen,
   CalendarClock,
   Globe2,
+  HelpCircle,
   ListChecks,
   Mail,
   MapPin,
@@ -20,16 +20,26 @@ const desktopLinks = [
   { label: 'Why SRM', path: '/#benefits', sectionId: 'benefits' },
   { label: 'Steps', path: '/#steps', sectionId: 'steps' },
   { label: 'Campuses', path: '/#destinations', sectionId: 'destinations' },
-  { label: 'Recruiters', path: '/#recruiters', sectionId: 'recruiters' },
+  { label: 'Trichy', path: '/#trichy-places', sectionId: 'trichy-places' },
+  { label: 'International Students', path: '/#international', sectionId: 'international' },
+  { label: 'FAQ', path: '/#faq', sectionId: 'faq' },
   { label: 'Events', path: '/#events', sectionId: 'events' },
 ];
 
-const trackedSectionIds = ['benefits', 'steps', 'destinations', 'recruiters', 'events'];
+const trackedSectionIds = [
+  'benefits',
+  'steps',
+  'destinations',
+  'trichy-places',
+  'international',
+  'faq',
+  'events',
+];
 
 const chooseLinks = [
   {
     label: 'Why SRM TRP',
-    desc: 'Campus highlights, labs & research strengths',
+    desc: 'Campus highlights, labs & academic strengths',
     path: '/#benefits',
     icon: Sparkles,
   },
@@ -40,10 +50,16 @@ const chooseLinks = [
     icon: MapPin,
   },
   {
-    label: 'Major Recruiters',
-    desc: 'Placement records & top hiring partners',
-    path: '/#recruiters',
+    label: 'Iconic Places in Trichy',
+    desc: 'Heritage, landmarks & culture around campus',
+    path: '/#trichy-places',
     icon: Globe2,
+  },
+  {
+    label: 'International Students',
+    desc: 'TRZ airport gateway, scholarships & visa help',
+    path: '/#international',
+    icon: Sparkles,
   },
 ];
 
@@ -55,10 +71,10 @@ const planLinks = [
     icon: ListChecks,
   },
   {
-    label: 'Student Feedback',
-    desc: 'Alumni stories across global companies',
-    path: '/#feedback',
-    icon: BookOpen,
+    label: 'FAQ',
+    desc: 'Answers on admissions, code 3795 & aid',
+    path: '/#faq',
+    icon: HelpCircle,
   },
   {
     label: 'Events & Webinars',

@@ -44,7 +44,15 @@ export default function CoursesPage() {
 
   return (
     <>
-      <section className="courses-hero">
+      <section className="courses-hero courses-hero-has-image">
+        <div
+          className="courses-hero-bg"
+          style={{
+            backgroundImage: "url('/images/trp-campus/srm-trp-campus-aerial.webp')",
+          }}
+          aria-hidden="true"
+        />
+        <div className="courses-hero-scrim" aria-hidden="true" />
         <div className="hero-grid-pattern" aria-hidden="true" />
         <div className="hero-glow" aria-hidden="true" />
         <div className="container">
@@ -57,9 +65,9 @@ export default function CoursesPage() {
               Explore Our <em>Academic Programs</em>
             </h1>
             <p>
-              Discover undergraduate and postgraduate degrees built for global
-              careers. Select any program to explore its full description,
-              eligibility criteria, and career scope.
+              Discover undergraduate, postgraduate, and research degrees built
+              for global careers. Select any program to explore its full
+              description, curriculum, eligibility criteria, and career scope.
             </p>
 
             <div className="courses-hero-stats">

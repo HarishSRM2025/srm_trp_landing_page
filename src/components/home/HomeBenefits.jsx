@@ -1,56 +1,57 @@
-import { ArrowRight, ArrowUpRight, BookOpen, FlaskConical, GraduationCap, Trophy } from 'lucide-react';
+import {
+  ArrowRight,
+  Award,
+  BookOpen,
+  Building2,
+  FlaskConical,
+  Leaf,
+  Sparkles,
+} from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SectionTitle from './SectionTitle.jsx';
 import { useReveal } from '../../hooks/useReveal.js';
 
-const campusHighlights = [
+const highlights = [
   {
-    tag: 'Infrastructure',
     title: 'State-of-the-Art Infrastructure',
-    text: 'Multi-storey academic blocks set around open lawns on the Irungalur campus, designed for modern engineering learning.',
-    image: '/images/trp-campus/srm-trp-main-block.webp',
-    alt: 'SRM TRP Engineering College main block entrance',
+    text: 'Modern multi-storey academic blocks, smart classrooms, and collaborative spaces designed for engineering education.',
+    icon: Building2,
+    tone: 'navy',
   },
   {
-    tag: 'Learning',
     title: 'HiTech Library',
-    text: 'Quiet, resource-rich study spaces equipped with extensive departmental collections and digital access for students.',
-    image: '/images/trp-campus/library-students-laptop.webp',
-    alt: 'Students studying together in the SRM TRP HiTech Library',
+    text: 'Extensive departmental collections, digital journals, and quiet study zones supporting focused academic research.',
+    icon: BookOpen,
+    tone: 'crimson',
   },
   {
-    tag: 'Innovation',
     title: 'Fully Equipped Research Labs',
-    text: 'Hands-on laboratory environments spanning robotics, automation, computing, electronics, and core engineering disciplines.',
-    image: '/images/trp-campus/research-lab-robotics-hd.webp',
-    alt: 'Students working with robotics equipment in the research lab',
+    text: 'Hands-on laboratory facilities spanning robotics, automation, computing, electronics, and core engineering.',
+    icon: FlaskConical,
+    tone: 'green',
   },
   {
-    tag: 'Student Life',
     title: 'Vibrant Campus Life',
-    text: 'Dynamic cultural nights, student clubs, technical hackathons, and international internship opportunities.',
-    image: '/images/trp-campus/campus-concert-night-hd.webp',
-    alt: 'Live concert night at SRM TRP Engineering College',
+    text: 'Active student clubs, technical hackathons, cultural festivals, and international internship opportunities.',
+    icon: Sparkles,
+    tone: 'gold',
   },
   {
-    tag: 'Sustainability',
     title: 'Green & Eco Friendly Campus',
-    text: 'Palm-lined avenues and lush open spaces fostering a calm, eco-conscious academic environment on NH 45.',
-    image: '/images/trp-campus/srm-trp-campus-aerial.webp',
-    alt: 'Aerial view of the green SRM TRP Engineering College campus',
+    text: 'Palm-lined avenues and lush open spaces on NH 45, fostering a calm and sustainable learning environment.',
+    icon: Leaf,
+    tone: 'green',
   },
-];
-
-const researchMetrics = [
-  { icon: BookOpen, value: '354+', label: 'Research Publications' },
-  { icon: GraduationCap, value: '265+', label: 'Q1 & Q2 Publications' },
-  { icon: FlaskConical, value: '2,595+', label: 'Citations' },
-  { icon: Trophy, value: '43+', label: 'Institutional h-index' },
+  {
+    title: 'Accredited Excellence',
+    text: 'Autonomous institution approved by AICTE, NAAC A+ accredited, and affiliated to Anna University, Chennai.',
+    icon: Award,
+    tone: 'navy',
+  },
 ];
 
 export default function HomeBenefits() {
-  const [gridRef, gridVisible] = useReveal({ threshold: 0.08 });
-  const [metricsRef, metricsVisible] = useReveal({ threshold: 0.15 });
+  const [ref, visible] = useReveal({ threshold: 0.08 });
 
   return (
     <section className="section home-benefits" id="benefits">
@@ -58,69 +59,31 @@ export default function HomeBenefits() {
         <SectionTitle
           eyebrow="About TRP"
           title="Why Study in SRM TRP?"
-          subtitle="An autonomous engineering college continuing the legacy of the SRM Group of Institutions — approved by AICTE and affiliated to Anna University, Chennai."
+          subtitle="Continuing the legacy of the SRM Group of Institutions with modern academics, innovation, and holistic student growth."
         />
 
-        <div className="trp-why-grid" ref={gridRef}>
-          {campusHighlights.map((item, i) => (
+        <div className="simple-why-grid" ref={ref}>
+          {highlights.map(({ title, text, icon: Icon, tone }, i) => (
             <article
-              key={item.title}
-              className={`trp-why-card ${i === 0 ? 'is-featured' : ''} reveal reveal-delay-${Math.min(i, 4)} ${
-                gridVisible ? 'is-visible' : ''
+              key={title}
+              className={`simple-why-card tone-${tone} reveal reveal-delay-${Math.min(i, 4)} ${
+                visible ? 'is-visible' : ''
               }`}
             >
-              <div className="trp-why-media">
-                <img src={item.image} alt={item.alt} loading="lazy" />
-                <span className="trp-why-tag">{item.tag}</span>
+              <div className="simple-why-icon" aria-hidden="true">
+                <Icon size={24} />
               </div>
-              <div className="trp-why-copy">
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </div>
+              <h3>{title}</h3>
+              <p>{text}</p>
             </article>
           ))}
         </div>
 
-        <div
-          className={`trp-research-strip reveal ${metricsVisible ? 'is-visible' : ''}`}
-          ref={metricsRef}
-          aria-label="Research and innovation metrics"
-        >
-          <div className="trp-research-head">
-            <span className="trp-research-eyebrow">Research &amp; Innovation</span>
-            <h3>Built for Discovery &amp; Impact</h3>
-            <p>
-              2 faculty members recognized among the World&apos;s Top 2%
-              Scientists (Stanford&ndash;Elsevier), alongside Green Gown 2025
-              sustainability recognition.
-            </p>
-          </div>
-
-          <div className="trp-research-metrics">
-            {researchMetrics.map(({ icon: Icon, value, label }) => (
-              <div className="trp-research-stat" key={label}>
-                <Icon size={20} aria-hidden="true" />
-                <strong>{value}</strong>
-                <span>{label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="section-bottom-link trp-why-actions">
-          <Link to="/courses" className="btn btn-primary">
+        <div className="section-bottom-link">
+          <Link to="/courses" className="btn btn-outline-navy">
             Explore Courses
             <ArrowRight size={15} />
           </Link>
-          <a
-            href="https://apply.trp.srmtrichy.edu.in/"
-            target="_blank"
-            rel="noreferrer"
-            className="btn btn-outline-navy"
-          >
-            Official Admissions Portal
-            <ArrowUpRight size={15} />
-          </a>
         </div>
       </div>
     </section>

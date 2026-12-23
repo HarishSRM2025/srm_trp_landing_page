@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -6,9 +7,11 @@ import {
   Briefcase,
   Building2,
   CheckCircle2,
+  ChevronDown,
   ChevronRight,
   Clock,
   Compass,
+  FileText,
   Globe2,
   GraduationCap,
   Layers3,
@@ -18,10 +21,12 @@ import {
 } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { getCourseBySlug, getRelatedCourses } from '../data/courses.js';
+import { getCurriculumBySlug } from '../data/curriculum.js';
 
 export default function CourseDetailPage() {
   const { slug } = useParams();
   const course = getCourseBySlug(slug);
+  const [openSemester, setOpenSemester] = useState(0);
 
   if (!course) {
     return (
@@ -46,10 +51,18 @@ export default function CourseDetailPage() {
 
   const Icon = course.icon;
   const relatedCourses = getRelatedCourses(course, 3);
+  const curriculum = getCurriculumBySlug(course.slug);
+  const heroBg = curriculum?.heroImage || '/images/trp-campus/srm-trp-main-block.webp';
 
   return (
     <>
-      <section className={`course-detail-hero course-tone-${course.tone}`}>
+      <section className={`course-detail-hero course-hero-has-image course-tone-${course.tone}`}>
+        <div
+          className="courses-hero-bg"
+          style={{ backgroundImage: `url('${heroBg}')` }}
+          aria-hidden="true"
+        />
+        <div className="courses-hero-scrim" aria-hidden="true" />
         <div className="hero-grid-pattern" aria-hidden="true" />
         <div className="hero-glow" aria-hidden="true" />
         <div className="container">
@@ -105,6 +118,7 @@ export default function CourseDetailPage() {
 
           <div className="course-quick-nav" aria-label="Jump to section">
             <a href="#description">Description</a>
+            {curriculum && <a href="#curriculum">Curriculum</a>}
             <a href="#eligibility">Eligibility</a>
             <a href="#scope">Scope of the Course</a>
             <a href="#related">Related Programs</a>
@@ -147,6 +161,90 @@ export default function CourseDetailPage() {
                   ))}
                 </ul>
               </article>
+
+              {/* 1b. Curriculum */}
+              {curriculum && (
+                <article
+                  id="curriculum"
+                  className="course-section-card"
+                  aria-labelledby="curriculum-heading"
+                >
+                  <div className="course-section-head">
+                    <span className="course-section-icon tone-navy" aria-hidden="true">
+                      <FileText size={22} />
+                    </span>
+                    <div className="curriculum-head-copy">
+                      <span className="course-section-eyebrow">
+                        {curriculum.regulation}
+                      </span>
+                      <h2 id="curriculum-heading">Curriculum &amp; Syllabus</h2>
+                    </div>
+                  </div>
+
+                  <p className="course-description-text">
+                    {curriculum.overview}
+                  </p>
+
+                  <div className="curriculum-accordion">
+                    {curriculum.semesters.map((sem, idx) => {
+                      const isOpen = openSemester === idx;
+                      return (
+                        <div
+                          key={sem.term}
+                          className={`curriculum-sem-item ${isOpen ? 'is-open' : ''}`}
+                        >
+                          <button
+                            type="button"
+                            className="curriculum-sem-trigger"
+                            aria-expanded={isOpen}
+                            onClick={() => setOpenSemester(isOpen ? -1 : idx)}
+                          >
+                            <span className="curriculum-sem-badge">{sem.term}</span>
+                            <span className="curriculum-sem-title">{sem.title}</span>
+                            <span className="curriculum-sem-count">
+                              {sem.subjects.length} subjects
+                            </span>
+                            <ChevronDown
+                              size={18}
+                              className="curriculum-sem-chevron"
+                              aria-hidden="true"
+                            />
+                          </button>
+
+                          {isOpen && (
+                            <div className="curriculum-sem-panel">
+                              <ul className="curriculum-subject-list">
+                                {sem.subjects.map((subject) => (
+                                  <li key={subject}>
+                                    <CheckCircle2 size={15} aria-hidden="true" />
+                                    <span>{subject}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  <div className="curriculum-official-row">
+                    <span>
+                      Indicative curriculum structure aligned with Anna University
+                      &amp; SRM TRP Engineering College norms.
+                    </span>
+                    <a
+                      href={curriculum.officialUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn btn-outline-navy btn-sm"
+                    >
+                      Official Syllabus Page
+                      <ArrowUpRight size={14} />
+                    </a>
+                  </div>
+                </article>
+              )}
 
               {/* 2. Eligibility */}
               <article

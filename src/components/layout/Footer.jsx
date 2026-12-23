@@ -48,7 +48,8 @@ export default function Footer() {
               <Link to="/">Home</Link>
               <Link to="/#benefits">Why SRM</Link>
               <Link to="/#steps">Steps to Study</Link>
-              <Link to="/#recruiters">Major Recruiters</Link>
+              <Link to="/#trichy-places">Iconic Places in Trichy</Link>
+              <Link to="/#faq">FAQ</Link>
             </div>
           </div>
 
